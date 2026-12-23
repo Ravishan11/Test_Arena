@@ -1,0 +1,444 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>TestArena {{ version }}</title>
+<style>
+ body{font-family:system-ui,Segoe UI,sans-serif;margin:0;color:#1f2328;background:#f6f8fa}
+ header{background:#24292f;color:#fff;padding:14px 24px;display:flex;gap:12px;align-items:baseline}
+ header h1{margin:0;font-size:20px} .ver{opacity:.7;font-size:13px}
+ main{max-width:1200px;margin:24px auto;padding:0 16px}
+ form,section{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:18px;margin-bottom:18px}
+ label{display:block;margin:8px 0;font-size:14px} input,select,textarea{width:100%;padding:7px;margin-top:4px;box-sizing:border-box;font:inherit}
+ textarea{font:13px/1.45 Consolas,monospace;min-height:190px}
+ .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+ .chk input,.radio input{width:auto;margin-right:6px} button{padding:8px 16px;margin-top:10px;cursor:pointer}
+ .grid{display:grid;grid-template-columns:3fr 2fr;gap:12px} img{width:100%;border:1px solid #d0d7de}
+ pre{background:#0d1117;color:#e6edf3;padding:10px;height:420px;overflow:auto;font-size:12px;margin:0}
+ #msg{color:#cf222e;white-space:pre-line}
+ fieldset{border:1px solid #d0d7de;border-radius:6px;margin:12px 0;padding:6px 14px 10px} legend{font-size:14px;padding:0 6px}
+ .suite{margin:7px 0;line-height:1.4} .hint{color:#57606a;font-size:13px}
+ button.link{background:none;border:0;color:#0969da;padding:0 4px;margin:0;font-size:13px;text-decoration:underline}
+ .tabs{display:flex;gap:4px;border-bottom:1px solid #d0d7de;margin:16px -18px 0;padding:0 18px}
+ .tabs button{margin:0;border:1px solid transparent;border-bottom:0;background:none;padding:9px 16px;border-radius:6px 6px 0 0;font-size:14px;color:#57606a}
+ .tabs button.on{background:#fff;border-color:#d0d7de;color:#1f2328;font-weight:600;margin-bottom:-1px}
+ .pane{padding-top:6px} .radio{display:inline-block;margin-right:22px}
+ .primary{background:#1f883d;color:#fff;border:1px solid #1a7f37;border-radius:6px;font-weight:600}
+ table.res{width:100%;border-collapse:collapse;font-size:14px} .res td,.res th{border-bottom:1px solid #d0d7de;padding:7px;text-align:left;vertical-align:top}
+ .st{font-weight:700} .PASS{color:#1a7f37} .FAIL{color:#cf222e} .SKIPPED{color:#6e7781} .INCONCLUSIVE{color:#8250df} .SMOKE{color:#bf8700} .running,.waiting{color:#0969da}
+ .steps{margin:6px 0 0;padding-left:20px;font-size:13px} .steps li{margin:2px 0}
+ .s-ok::marker{content:"\2714  ";color:#1a7f37} .s-failed::marker{content:"\2716  ";color:#cf222e} .s-running::marker{content:"\25B6  ";color:#0969da}
+ .s-skipped::marker,.s-unclear::marker{content:"\26A0  ";color:#bf8700} .s-manual::marker{content:"\1F441  "}
+ .s-failed{color:#cf222e;font-weight:600} .det{color:#57606a;font-weight:400}
+ .watch{background:#0969da;color:#fff;border:0;border-radius:6px;padding:6px 12px;margin:0;font-size:13px;white-space:nowrap}
+ .card{border:1px solid #d4a72c;background:#fff8c5;border-radius:8px;padding:12px 16px;margin:10px 0}
+ .card h3{margin:0 0 6px} .card img{max-width:420px;margin-top:8px}
+ #modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;z-index:50}
+ #modal.on{display:flex} #mbox{margin:auto;width:96vw;height:94vh;background:#fff;border-radius:10px;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+ #mhead{display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid #d0d7de} #mhead h2{margin:0;font-size:17px;flex:1}
+ #mbody{display:grid;grid-template-columns:1fr 360px;min-height:0} #mscreen{background:#0d1117;display:flex;align-items:center;justify-content:center;min-height:0}
+ #mscreen img{max-width:100%;max-height:100%;width:auto;border:0;object-fit:contain} #mside{overflow:auto;padding:12px 16px;border-left:1px solid #d0d7de;font-size:14px}
+ .preview td{font-size:13px}
+ .subtabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 8px} .subtabs button{margin:0;padding:5px 12px;border:1px solid #d0d7de;border-radius:20px;background:#f6f8fa;font-size:13px}
+ .subtabs button.on{background:#0969da;border-color:#0969da;color:#fff}
+ .codebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0} .codebar button{margin:0} .codebar select{width:auto;margin:0}
+ [hidden]{display:none !important}
+pre.code{height:540px;white-space:pre;tab-size:4;font:12.5px/1.5 Consolas,monospace;border-radius:6px}
+ .ok{color:#1a7f37;font-size:13px}
+</style></head>
+<body>
+<header><h1>TestArena</h1><span class="ver">{{ version }}</span><a href="/brain" style="margin-left:auto;color:#9ecbff;font-size:14px">What the brain has learned &rarr;</a></header>
+<main>
+<form id="f" enctype="multipart/form-data">
+  <label>Website URL <input name="url" type="url" required placeholder="https://example.com/login"></label>
+  <div class="row">
+    <label>Username (optional) <input name="username" autocomplete="off"></label>
+    <label>Password (optional) <input name="password" type="password" autocomplete="new-password"></label>
+  </div>
+
+  <div class="tabs"><button type="button" data-tab="auto" class="on">1. Autonomous testing</button>
+    <button type="button" data-tab="cases">2. My test cases / Confluence page</button></div>
+
+  <div class="pane" id="pane-auto">
+    <fieldset id="suites">
+      <legend>What to test <button type="button" id="all" class="link">select all</button> <button type="button" id="none" class="link">clear</button></legend>
+      {% for key, (title, detail) in suites.items() %}
+      <label class="chk suite"><input type="checkbox" name="suites" value="{{ key }}" checked><b>{{ title }}</b> <span class="hint">({{ detail }})</span></label>
+      {% endfor %}
+    </fieldset>
+    <label style="max-width:300px">Max pages to visit <input name="max_pages" type="number" min="1" max="{{ max_pages_limit }}" value="25"></label>
+  </div>
+
+  <div class="pane" id="pane-cases" hidden>
+    <p class="hint">The bot follows your test cases step by step on the website above and checks each expected result. Pick where they come from:</p>
+    <label class="radio"><input type="radio" name="source" value="cases" checked>My test cases</label>
+    <label class="radio"><input type="radio" name="source" value="confluence">Confluence page (requirements)</label>
+    <div id="src-cases">
+      <label>Paste test cases <span class="hint">(BDD / Gherkin, or numbered steps with an expected result)</span>
+        <textarea name="cases_text" placeholder='Feature: Login
+
+  Background:
+    Given I am on the login page
+
+  @TC01
+  Scenario: Login with valid details
+    When I enter valid username and password
+    And I click "Login"
+    Then I should be logged in
+    And I should see "Dashboard"
+
+  Scenario Outline: Wrong details show an error
+    When I enter username "<user>" and password "<pass>"
+    And I click "Login"
+    Then I should see an error message
+    And I should not be logged in
+
+    Examples:
+      | user           | pass    |
+      | nobody@x.com   | abc123  |
+      | admin          | wrong!  |'></textarea></label>
+      <label>&hellip;or upload a file (.feature, Excel .xlsx or .csv with columns like <i>Scenario, Given, When, Then</i> or <i>Test Case ID, Steps, Expected Result</i>, or a .txt)
+        <input type="file" name="file" accept=".feature,.xlsx,.xlsm,.csv,.txt"></label>
+    </div>
+    <div id="src-confluence" hidden>
+      <label>Confluence page link <input name="confluence_url" placeholder="https://yourcompany.atlassian.net/wiki/spaces/QA/pages/123456/Login+requirements"></label>
+      <div class="row">
+        <label>Atlassian e-mail <span class="hint">(Confluence Cloud)</span> <input name="confluence_email" autocomplete="off"></label>
+        <label>API token <span class="hint">(Cloud: id.atlassian.com &rarr; Security &rarr; API tokens. Server: personal access token)</span>
+          <input name="confluence_token" type="password" autocomplete="new-password"></label>
+      </div>
+      <p class="hint">If the page has a test-case table (Steps / Expected Result columns), it is used as it is. Otherwise the AI chosen below writes test cases from the requirements on the page; they are kept in the brain, so the same page is not sent to the AI again.</p>
+      <label>&hellip;or paste the page text instead <textarea name="confluence_text" style="min-height:110px" placeholder="Paste the requirement here if the page can't be reached"></textarea></label>
+    </div>
+    <label class="chk"><input type="checkbox" name="allow_risky">Allow risky steps I wrote (delete, pay, log out, cancel&hellip;) - off: those steps are not clicked</label>
+    <button type="button" id="preview">Check how the bot reads them</button>
+    <div id="previewOut"></div>
+  </div>
+
+  <div class="row">
+    <label>Ask an AI <span class="hint">(extra tests; writes or fixes test cases in tab 2)</span>
+      <select name="llm"><option value="none">Off</option><option value="chatgpt_web">ChatGPT website</option>
+      <option value="openai_api">OpenAI-compatible API</option><option value="cli">Command line tool</option></select></label>
+  </div>
+  <label class="chk"><input type="checkbox" name="safe_account_mode" checked>Protect the account (at most one wrong-password try with the real username)</label>
+  <label class="chk"><input type="checkbox" name="show_browser">Show the test browser</label>
+  <label class="chk"><input type="checkbox" name="authorised">I own this site or have permission to test it</label>
+  <button type="submit" class="primary" id="start">Start run</button> <button type="button" id="stop" disabled>Stop</button>
+  <p id="msg"></p>
+</form>
+
+<section id="live" hidden>
+  <div><b id="state"></b></div><div id="counts"></div>
+  <h3 id="summary"></h3><p id="report"></p>
+  <div class="tabs" id="rtabs" hidden><button type="button" data-rtab="results" class="on">Results</button>
+    <button type="button" data-rtab="bdd">BDD test cases</button>
+    <button type="button" data-rtab="scripts">Automation scripts</button></div>
+  <div class="pane" id="rpane-results">
+    <div id="blocked"></div>
+    <div id="results"></div>
+    <div class="grid"><img id="shot" alt="Live view" onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'"><pre id="log"></pre></div>
+  </div>
+  <div class="pane" id="rpane-bdd" hidden>
+    <p class="hint">Every test this run did, written as BDD scenarios (Gherkin), one feature per kind of testing. Copy them into a .feature file, or paste them into tab 2 to run them again.</p>
+    <div class="codebar gen-start"><button type="button" class="gen">Generate BDD test cases</button><span class="gen-msg hint"></span></div>
+    <div class="gen-out" hidden>
+    <div class="subtabs" id="bddtabs"></div>
+    <div class="codebar"><button type="button" id="bddcopy">Copy</button><button type="button" id="bdddl">Download .feature</button>
+      <button type="button" id="bddall">Download all features</button><span id="bddmsg" class="ok"></span></div>
+    <pre class="code" id="bddtext"></pre>
+    </div>
+  </div>
+  <div class="pane" id="rpane-scripts" hidden>
+    <p class="hint">The same tests as a ready-to-run automation script. Choose a language, then copy or download it. The login tests read the username and password from the TEST_USERNAME and TEST_PASSWORD environment variables, so no password is written in the script.</p>
+    <div class="codebar gen-start"><button type="button" class="gen">Generate code</button><span class="gen-msg hint"></span></div>
+    <div class="gen-out" hidden>
+    <div class="codebar"><label style="margin:0">Language <select id="lang"></select></label>
+      <button type="button" id="scopy">Copy</button><button type="button" id="sdl">Download</button><span id="smsg" class="ok"></span></div>
+    <p class="hint" id="ssetup"></p>
+    <pre class="code" id="stext"></pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="modal"><div id="mbox">
+  <div id="mhead"><h2 id="mtitle">Watching</h2><b id="mstate"></b>
+    <a id="mreport" target="_blank"></a><button type="button" id="mclose" style="margin:0">Close</button></div>
+  <div id="mbody"><div id="mscreen"><img id="mimg" alt="Live screen"></div>
+    <div id="mside"><div id="mreason"></div><h4>Steps</h4><ol class="steps" id="msteps"></ol><h4>Expected results</h4><ol class="steps" id="mchecks"></ol></div></div>
+</div></div>
+
+<script>
+const f = document.getElementById('f'); let runId = null, timer = null, tab = 'auto', casesRun = null;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ----- tabs -----
+document.querySelectorAll('#f .tabs button').forEach(b => b.onclick = () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll('#f .tabs button').forEach(x => x.classList.toggle('on', x === b));
+  $('pane-auto').hidden = tab !== 'auto'; $('pane-cases').hidden = tab !== 'cases';
+  $('start').textContent = tab === 'auto' ? 'Start run' : 'Run my test cases';
+});
+document.querySelectorAll('input[name=source]').forEach(r => r.onchange = () => {
+  const conf = f.elements.source.value === 'confluence';
+  $('src-cases').hidden = conf; $('src-confluence').hidden = !conf;
+});
+const setSuites = (on) => document.querySelectorAll('input[name=suites]').forEach(c => c.checked = on);
+$('all').onclick = () => setSuites(true); $('none').onclick = () => setSuites(false);
+
+function casesForm() {
+  const fd = new FormData(f);
+  ['safe_account_mode', 'show_browser', 'authorised', 'allow_risky'].forEach(k => fd.set(k, f.elements[k].checked ? 'true' : 'false'));
+  fd.delete('suites');
+  return fd;
+}
+
+// ----- start -----
+f.addEventListener('submit', async (e) => {
+  e.preventDefault(); $('msg').textContent = '';
+  let r;
+  if (tab === 'auto') {
+    const fd = new FormData(f);
+    const body = Object.fromEntries(fd.entries());
+    body.suites = fd.getAll('suites');
+    if (!body.suites.length) { $('msg').textContent = 'Choose at least one kind of test.'; return; }
+    ['safe_account_mode', 'show_browser', 'authorised'].forEach(k => body[k] = f.elements[k].checked);
+    r = await fetch('/api/run', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  } else {
+    $('start').disabled = true; $('msg').textContent = 'Reading the test cases...';
+    try { r = await fetch('/api/cases/run', {method: 'POST', body: casesForm()}); } finally { $('start').disabled = false; }
+  }
+  const j = await r.json();
+  if (!r.ok) { $('msg').textContent = j.error || 'Could not start'; return; }
+  $('msg').textContent = '';
+  follow(j.run_id, tab === 'cases');
+});
+
+function follow(id, isCases) {
+  runId = id; casesRun = isCases ? id : null;
+  $('live').hidden = false; $('stop').disabled = false;
+  $('summary').textContent = ''; $('report').innerHTML = ''; $('blocked').innerHTML = ''; $('results').innerHTML = '';
+  $('state').textContent = 'starting'; $('counts').textContent = ''; $('log').textContent = '';
+  $('rtabs').hidden = true; showRtab('results'); exported = null; exportFor = null; finishedFor = null; resetGenerate();
+  clearInterval(timer); timer = setInterval(poll, 1500); poll();
+  liveOn = true;
+  $('live').scrollIntoView({behavior: 'smooth'});
+}
+$('stop').onclick = () => {
+  if (!runId) return;
+  $('stop').disabled = true;                    // show at once that the click was taken
+  $('state').textContent = 'stopping - ending the current test and writing the report...';
+  fetch(`/api/run/${runId}/stop`, {method: 'POST'});
+};
+
+// Live view: fetch the newest browser picture several times a second while a run is going
+// (one request at a time, so a slow connection never piles requests up).
+let liveOn = false, shotBusy = false;
+$('shot').addEventListener('load', () => shotBusy = false);
+$('shot').addEventListener('error', () => shotBusy = false);
+setInterval(() => {
+  if (!liveOn || !runId || shotBusy || document.hidden) return;
+  shotBusy = true;
+  $('shot').src = `/api/run/${runId}/frame?t=${Date.now()}`;
+}, 300);
+
+async function poll() {
+  const id = runId;
+  const r = await fetch(`/api/run/${id}`); if (!r.ok) return; const p = await r.json();
+  $('state').textContent = p.state + (p.current_url ? ' - ' + p.current_url : '');
+  $('counts').textContent = Object.entries(p.counts || {}).map(([k, v]) => `${k}: ${v}`).join('   ');
+  $('log').textContent = (p.log || []).join('\n'); $('log').scrollTop = 1e9;
+  if (p.summary) $('summary').textContent = p.summary;
+  if (p.mode === 'cases') renderResults(id, p.cases || []);
+  showBlocked(id, p);
+  if (['done', 'error', 'stopped'].includes(p.state)) {
+    clearInterval(timer); $('stop').disabled = true;
+    liveOn = false; $('shot').src = `/api/run/${id}/frame?t=${Date.now()}`;   // one last picture
+    if (p.report) { $('report').innerHTML = `<a href="/runs/${id}/report.html" target="_blank">Open the full report</a>`; runFinished(id); }
+  }
+}
+
+// ----- BDD test cases and automation scripts for the finished run -----
+let exported = null, exportFor = null, bddIdx = 0;
+function showRtab(name) {
+  document.querySelectorAll('#rtabs button').forEach(x => x.classList.toggle('on', x.dataset.rtab === name));
+  ['results', 'bdd', 'scripts'].forEach(n => $('rpane-' + n).hidden = n !== name);
+}
+document.querySelectorAll('#rtabs button').forEach(b => b.onclick = () => showRtab(b.dataset.rtab));
+
+// The run finishes first. BDD and code are built only when the user asks for them (runs are saved,
+// so this works for older runs too).
+let finishedFor = null;
+function runFinished(id) {
+  if (finishedFor === id) return;
+  finishedFor = id;
+  $('rtabs').hidden = false;
+  showNothingTested(id);
+}
+function resetGenerate() {
+  document.querySelectorAll('.gen-out').forEach(x => x.hidden = true);
+  document.querySelectorAll('.gen-start').forEach(x => x.hidden = false);
+  document.querySelectorAll('.gen').forEach(b => b.disabled = false);
+  document.querySelectorAll('.gen-msg').forEach(m => m.textContent = '');
+}
+function genMsg(text) { document.querySelectorAll('.gen-msg').forEach(m => m.textContent = text); }
+document.querySelectorAll('.gen').forEach(b => b.onclick = () => runId && generate(runId));
+
+async function generate(id) {
+  if (exportFor === id) return;
+  exportFor = id;
+  document.querySelectorAll('.gen').forEach(b => b.disabled = true);
+  genMsg('Generating - this can take a little while...');
+  let r, j;
+  try { r = await fetch(`/api/run/${id}/export`); j = await r.json(); }
+  catch (e) { r = {ok: false}; j = {error: 'Could not reach TestArena - is it still running?'}; }
+  if (exportFor !== id) return;
+  if (!r.ok || !j.tests) {
+    exportFor = null;                           // let the user try again
+    document.querySelectorAll('.gen').forEach(b => b.disabled = false);
+    genMsg(!r.ok ? (j.error || 'Could not generate them.') : 'Nothing was tested in this run, so there is nothing to generate.');
+    return;
+  }
+  exported = j;
+  document.querySelectorAll('.gen-start').forEach(x => x.hidden = true);
+  document.querySelectorAll('.gen-out').forEach(x => x.hidden = false);
+  $('bddtabs').innerHTML = j.features.map((f, i) => `<button type="button" data-i="${i}">${esc(f.title)} (${f.count})</button>`).join('');
+  document.querySelectorAll('#bddtabs button').forEach(b => b.onclick = () => showFeature(+b.dataset.i));
+  showFeature(0);
+  const keep = $('lang').value || localStorage.getItem('ta_lang') || 'python';
+  $('lang').innerHTML = (j.languages || Object.keys(j.scripts)).map(k => `<option value="${k}">${esc(j.scripts[k].label)}</option>`).join('');
+  $('lang').value = j.scripts[keep] ? keep : 'python';
+  showScript();
+}
+function showFeature(i) {
+  bddIdx = i;
+  document.querySelectorAll('#bddtabs button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+  $('bddtext').textContent = exported.features[i].text; $('bddmsg').textContent = '';
+}
+function showScript() {
+  const s = exported.scripts[$('lang').value];
+  $('stext').textContent = s.text; $('ssetup').textContent = 'How to run it: ' + s.setup; $('smsg').textContent = '';
+  localStorage.setItem('ta_lang', $('lang').value);
+}
+$('lang').onchange = showScript;
+
+async function copyText(text, msgEl) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {                                   // older browsers: copy through a hidden text box
+    const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+    document.execCommand('copy'); t.remove();
+  }
+  $(msgEl).textContent = 'Copied'; setTimeout(() => $(msgEl).textContent = '', 2000);
+}
+function download(name, text) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type: 'text/plain;charset=utf-8'}));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$('bddcopy').onclick = () => copyText(exported.features[bddIdx].text, 'bddmsg');
+$('bdddl').onclick = () => download(exported.features[bddIdx].filename, exported.features[bddIdx].text);
+$('bddall').onclick = () => download(`testarena_${exported.run_id}.feature`, exported.features.map(f => f.text).join('\n'));
+$('scopy').onclick = () => copyText($('stext').textContent, 'smsg');
+$('sdl').onclick = () => { const s = exported.scripts[$('lang').value]; download(s.filename, s.text); };
+
+async function showNothingTested(id) {
+  if ($('blocked').innerHTML) return;           // the "site did not let the browser in" card already explains it
+  let pages = [], tested = 0;
+  try {
+    const r = await fetch(`/runs/${id}/report.json`);
+    if (r.ok) { const rep = await r.json(); pages = rep.pages || []; tested = (rep.results || []).length; }
+  } catch (e) { return; }
+  if (tested || runId !== id || $('blocked').innerHTML) return;
+  const bad = pages.filter(p => p.error);
+  const why = bad.length
+    ? `<ul>${bad.map(p => `<li>${esc(p.url)}<br><span class="det">${esc(p.error)}</span></li>`).join('')}</ul>
+       ${bad.some(p => /timeout/i.test(p.error))
+         ? 'The site took too long to answer. Shared demo sites are often slow or busy for a while - check it opens in your own browser, then start the run again.'
+         : 'Check the address is right and that the site opens in your own browser from this computer, then start the run again.'}`
+    : 'The bot found no pages or test cases it could run. Check the address, or the test cases, and start the run again.';
+  $('blocked').innerHTML = `<div class="card"><h3>Nothing was tested in this run</h3>
+    ${bad.length ? 'The bot could not open:' : ''} ${why}</div>`;
+}
+
+function showBlocked(id, p) {
+  const hit = (p.log || []).find(l => l.includes('BLOCKED')) || (p.summary || '').includes('BLOCKED');
+  if (!hit || $('blocked').innerHTML) return;
+  $('blocked').innerHTML = `<div class="card"><h3>The website did not let the test browser in</h3>
+    Instead of the real page (with its Sign in, Register, menus&hellip;), the site's security service answered with its own
+    &ldquo;verify your browser&rdquo; page, shown below. There is nothing of the website on it to test, so those pages
+    were not tested. This happens before any page loads, so it cannot be fixed inside the test cases or by waiting.
+    It works once the site team allows this computer (for Vercel: a firewall bypass rule for this IP address, or switching
+    the challenge off for the QA site).<br><a href="/runs/${id}/live.png" target="_blank"><img src="/runs/${id}/live.png?t=${Date.now()}" alt="What the test browser received"></a></div>`;
+}
+
+function stepList(items) {
+  return items.map(s => `<li class="s-${esc(s.status)}">${esc(s.text)}${s.detail && s.status !== 'ok' ? ` <span class="det">- ${esc(s.detail)}</span>` : ''}</li>`).join('');
+}
+
+function renderResults(id, cases) {
+  if (!cases.length) { $('results').innerHTML = ''; return; }
+  const open = new Set([...document.querySelectorAll('#results details[open]')].map(d => d.dataset.id));
+  $('results').innerHTML = `<h3>Test cases</h3><table class="res"><tr><th>ID</th><th>Test case</th><th>Result</th><th>What happened</th><th></th></tr>` +
+    cases.map(c => `<tr><td>${esc(c.id)}</td><td>${esc(c.title)}${c.ai ? ' <span class="hint">(steps rewritten by the AI)</span>' : ''}
+      <details data-id="${esc(c.id)}" ${open.has(c.id) || c.status === 'running' ? 'open' : ''}><summary class="hint">steps</summary>
+      <ol class="steps">${stepList(c.steps)}</ol>${c.checks.length ? '<div class="hint">Expected:</div><ol class="steps">' + stepList(c.checks) + '</ol>' : ''}</details></td>
+      <td class="st ${esc(c.status)}">${esc(c.status)}</td>
+      <td>${esc(c.reason)}${c.screenshot ? ` <a href="/runs/${id}/${esc(c.screenshot)}" target="_blank">screenshot</a>` : ''}</td>
+      <td>${['waiting', 'running'].includes(c.status) ? '' : `<button type="button" class="watch" data-case="${esc(c.id)}">&#9654; Run again &ndash; watch live</button>`}</td></tr>`).join('') + '</table>';
+  document.querySelectorAll('#results .watch').forEach(b => b.onclick = () => rerun(id, b.dataset.case));
+}
+
+// ----- watch one test case again, big -----
+let wRun = null, wTimer = null, wFrame = null;
+async function rerun(parentId, caseId) {
+  const body = {case_id: caseId, username: f.elements.username.value, password: f.elements.password.value,
+                show_browser: f.elements.show_browser.checked};
+  const r = await fetch(`/api/run/${parentId}/rerun`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  const j = await r.json();
+  if (!r.ok) { alert(j.error || 'Could not start'); return; }
+  wRun = j.run_id;
+  $('mtitle').textContent = 'Running ' + caseId + ' again - watch live'; $('mstate').textContent = 'starting';
+  $('mreport').textContent = ''; $('mreason').textContent = ''; $('msteps').innerHTML = ''; $('mchecks').innerHTML = '';
+  $('mimg').removeAttribute('src'); $('modal').classList.add('on');
+  clearInterval(wTimer); clearInterval(wFrame);
+  wTimer = setInterval(wPoll, 700); wFrame = setInterval(nextFrame, 250); wPoll();
+}
+let frameBusy = false;
+function nextFrame() {
+  if (frameBusy || !wRun) return; frameBusy = true;
+  const im = new Image();
+  im.onload = () => { $('mimg').src = im.src; frameBusy = false; };
+  im.onerror = () => { frameBusy = false; };
+  im.src = `/api/run/${wRun}/frame?t=${Date.now()}`;
+}
+async function wPoll() {
+  const id = wRun; const r = await fetch(`/api/run/${id}`); if (!r.ok) return; const p = await r.json();
+  const c = (p.cases || [])[0];
+  $('mstate').textContent = c ? c.status : p.state; $('mstate').className = 'st ' + (c ? c.status : '');
+  if (c) {
+    $('mtitle').textContent = `${c.id}: ${c.title}`;
+    $('mreason').innerHTML = c.reason ? `<p class="${esc(c.status)}"><b>${esc(c.reason)}</b></p>` : '';
+    $('msteps').innerHTML = stepList(c.steps); $('mchecks').innerHTML = stepList(c.checks);
+  }
+  if (['done', 'error', 'stopped'].includes(p.state)) {
+    clearInterval(wTimer); setTimeout(() => { clearInterval(wFrame); nextFrame(); }, 1200);
+    if (p.report) $('mreport').innerHTML = `<a href="/runs/${id}/report.html" target="_blank">report</a>`;
+  }
+}
+$('mclose').onclick = () => { $('modal').classList.remove('on'); clearInterval(wTimer); clearInterval(wFrame);
+  if (wRun) fetch(`/api/run/${wRun}/stop`, {method: 'POST'}); wRun = null; };
+
+// ----- preview: how the bot reads the test cases -----
+$('preview').onclick = async () => {
+  $('previewOut').innerHTML = '<p class="hint">Reading...</p>';
+  const r = await fetch('/api/cases/preview', {method: 'POST', body: casesForm()}); const j = await r.json();
+  if (!r.ok) { $('previewOut').innerHTML = `<p id="msg">${esc(j.error)}</p>`; return; }
+  if (j.requirement) { $('previewOut').innerHTML = `<p class="hint">Page "${esc(j.requirement)}" (${j.chars} characters). ${esc(j.note)}</p>`; return; }
+  const bad = j.cases.reduce((n, c) => n + c.unclear, 0);
+  $('previewOut').innerHTML = `<p class="hint">${j.cases.length} test case(s) found${bad ? ` - <b style="color:#bf8700">${bad} step(s) not understood</b> (rewrite them, or choose an AI to rewrite them for you)` : ' - every step is understood'}.</p>
+    <table class="res preview"><tr><th>ID</th><th>Steps the bot will do</th><th>What it will check</th></tr>` +
+    j.cases.map(c => `<tr><td>${esc(c.id)}<div class="hint">${esc(c.title)}</div></td>
+      <td><ol class="steps">${c.steps.map(s => `<li class="s-${s.do === 'unknown' ? 'unclear' : 'ok'}">${esc(s.text)}${s.do === 'unknown' ? ' <span class="det">- not understood</span>' : ''}</li>`).join('')}</ol></td>
+      <td><ol class="steps">${c.checks.map(s => `<li class="s-${s.do === 'manual' ? 'manual' : 'ok'}">${esc(s.text)}${s.do === 'manual' ? ' <span class="det">- for a human to check</span>' : ''}</li>`).join('')}</ol></td></tr>`).join('') + '</table>';
+};
+</script>
+</body></html>

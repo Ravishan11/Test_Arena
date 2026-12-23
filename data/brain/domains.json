@@ -1,0 +1,47 @@
+{
+  "127.0.0.1:5055": {
+    "page_types": [
+      "content",
+      "search",
+      "form",
+      "login",
+      "register",
+      "dashboard",
+      "unknown",
+      "password_reset"
+    ],
+    "error_phrases": [
+      "Invalid username or password"
+    ]
+  },
+  "qa.oattravel.com": {
+    "page_types": [
+      "unknown",
+      "dashboard",
+      "search"
+    ],
+    "error_phrases": []
+  },
+  "opensource-demo.orangehrmlive.com": {
+    "page_types": [
+      "login",
+      "search"
+    ],
+    "error_phrases": [
+      "Invalid credentials Username : Admin Password : admin123 | Invalid credentials",
+      "Required"
+    ]
+  },
+  "127.0.0.1:5077": {
+    "page_types": [
+      "search",
+      "login",
+      "password_reset",
+      "dashboard",
+      "form"
+    ],
+    "error_phrases": [
+      "Invalid username or password"
+    ]
+  }
+}

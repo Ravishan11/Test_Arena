@@ -1,0 +1,134 @@
+{
+  "signature": "6511f8f578e11865",
+  "items": [
+    {
+      "id": "LL01",
+      "name": "Enter a search term in the Search field",
+      "expected": "The search field should accept the entered text and display it correctly.",
+      "action": "fill",
+      "target": "Search",
+      "value": "Admin",
+      "check": {
+        "type": "field_value",
+        "value": "Admin"
+      },
+      "stats": {
+        "PASS": 1,
+        "ERROR": 1
+      }
+    },
+    {
+      "id": "LL02",
+      "name": "Open the Admin section",
+      "expected": "The Admin page should open successfully.",
+      "action": "click",
+      "target": "Admin",
+      "value": "",
+      "check": {
+        "type": "url_contains",
+        "value": "admin"
+      },
+      "stats": {
+        "PASS": 1
+      }
+    },
+    {
+      "id": "LL03",
+      "name": "Open the PIM section",
+      "expected": "The PIM page should open successfully.",
+      "action": "click",
+      "target": "PIM",
+      "value": "",
+      "check": {
+        "type": "url_contains",
+        "value": "pim"
+      },
+      "stats": {
+        "PASS": 1
+      }
+    },
+    {
+      "id": "LL04",
+      "name": "Open the Leave section",
+      "expected": "The Leave page should open successfully.",
+      "action": "click",
+      "target": "Leave",
+      "value": "",
+      "check": {
+        "type": "url_contains",
+        "value": "leave"
+      },
+      "stats": {
+        "PASS": 1
+      }
+    },
+    {
+      "id": "LL05",
+      "name": "Open the Dashboard section",
+      "expected": "The dashboard page should load successfully.",
+      "action": "click",
+      "target": "Dashboard",
+      "value": "",
+      "check": {
+        "type": "url_contains",
+        "value": "dashboard"
+      },
+      "stats": {
+        "PASS": 1
+      }
+    },
+    {
+      "id": "LL06",
+      "name": "Open the Recruitment section",
+      "expected": "The Recruitment page should open successfully.",
+      "action": "click",
+      "target": "Recruitment",
+      "value": "",
+      "check": {
+        "type": "url_contains",
+        "value": "recruitment"
+      },
+      "stats": {
+        "PASS": 1
+      }
+    },
+    {
+      "id": "LL07",
+      "name": "Open the Directory section",
+      "expected": "The Directory page should open successfully.",
+      "action": "click",
+      "target": "Directory",
+      "value": "",
+      "check": {
+        "type": "url_contains",
+        "value": "directory"
+      },
+      "stats": {
+        "PASS": 1
+      }
+    },
+    {
+      "id": "LL08",
+      "name": "Open the Performance section",
+      "expected": "The Performance page should open successfully.",
+      "action": "click",
+      "target": "Performance",
+      "value": "",
+      "check": {
+        "type": "url_contains",
+        "value": "performance"
+      },
+      "stats": {
+        "PASS": 1
+      }
+    }
+  ],
+  "saved_at": 1797448779.8172514,
+  "updated_at": 1797448779.8172514,
+  "confidence": 0.42,
+  "runs": 1,
+  "page_type": "search",
+  "source": "borrowed from similar pages",
+  "example_url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers",
+  "last_used": 1797448863.3533657
+}

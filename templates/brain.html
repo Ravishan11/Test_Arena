@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>TestArena brain</title>
+<style>
+ body{font-family:system-ui,Segoe UI,sans-serif;margin:0;color:#1f2328;background:#f6f8fa}
+ header{background:#24292f;color:#fff;padding:14px 24px;display:flex;gap:12px;align-items:baseline}
+ header h1{margin:0;font-size:20px} header a{color:#9ecbff;font-size:14px} .ver{opacity:.7;font-size:13px}
+ main{max-width:1100px;margin:24px auto;padding:0 16px}
+ section{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:14px 18px;margin-bottom:14px}
+ h2{font-size:16px;margin:0 0 4px} .sub{color:#57606a;font-size:13px}
+ table{border-collapse:collapse;width:100%;margin-top:8px;font-size:14px}
+ td,th{border-bottom:1px solid #eaeef2;padding:6px;text-align:left;vertical-align:top}
+ .p{color:#1a7f37}.f{color:#cf222e}.s{color:#6e7781}
+</style></head><body>
+<header><h1>TestArena brain</h1><span class="ver">{{ version }}</span><a href="/">&larr; back to testing</a></header>
+<main>
+<p class="sub">What the bot has learned. A kind of page that is already here is not sent to the AI again; tests that
+keep working move to the top, and tests whose element is never found are dropped. Pages remembered: {{ pages }}.</p>
+{% if not plans %}<section>Nothing learned yet. Run a test with an AI option switched on.</section>{% endif %}
+{% for p in plans %}
+<section>
+  <h2>{{ p.page_type or 'page' }} pages &middot; {{ p.host }}</h2>
+  <div class="sub">{{ p['items']|length }} test(s) &middot; confidence {{ '%.0f'|format((p.confidence or 0) * 100) }}%
+    &middot; used in {{ p.runs or 0 }} run(s) &middot; learned from {{ p.source or '?' }} &middot; last updated {{ p.updated }}</div>
+  <table><tr><th>Test</th><th>Does</th><th>Checks</th><th>Results so far</th></tr>
+  {% for it in p['items'] %}{% set st = it.stats or {} %}
+  <tr><td>{{ it.name }}</td><td>{{ it.action }} {% if it.target %}'{{ it.target }}'{% endif %}</td>
+      <td>{{ it.check.type }}{% if it.check.value %}: '{{ it.check.value }}'{% endif %}</td>
+      <td><span class="p">{{ st.PASS or 0 }} pass</span> &middot; <span class="f">{{ st.FAIL or 0 }} fail</span>
+          &middot; <span class="s">{{ st.SKIPPED or 0 }} skipped</span></td></tr>
+  {% endfor %}</table>
+</section>
+{% endfor %}
+</main></body></html>

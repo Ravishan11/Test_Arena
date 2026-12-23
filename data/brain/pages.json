@@ -1,0 +1,1426 @@
+{
+  "6ebf284500ee1720": {
+    "url": "http://127.0.0.1:5055/",
+    "page_type": "content",
+    "runs": 9,
+    "last_seen": "2026-12-16 21:33:39",
+    "last_result": {
+      "PASS": 4,
+      "SKIPPED": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load"
+    ],
+    "worked": {
+      "G01": 9,
+      "G02": 9,
+      "G03": 9,
+      "G04": 4
+    },
+    "failed": {}
+  },
+  "0802731ed57266d0": {
+    "url": "http://127.0.0.1:5055/about",
+    "page_type": "content",
+    "runs": 1,
+    "last_seen": "2026-12-16 15:14:57",
+    "last_result": {
+      "PASS": 3
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1
+    },
+    "failed": {}
+  },
+  "55deb26fdcb7793d": {
+    "url": "http://127.0.0.1:5055/search",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 15:15:10",
+    "last_result": {
+      "PASS": 5
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Search for a common word",
+      "Search with the box left empty"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "S01": 1,
+      "S02": 1
+    },
+    "failed": {}
+  },
+  "17304c4570c31378": {
+    "url": "http://127.0.0.1:5055/contact",
+    "page_type": "form",
+    "runs": 4,
+    "last_seen": "2026-12-16 18:46:25",
+    "last_result": {
+      "PASS": 4
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Submit the form with every field empty"
+    ],
+    "worked": {
+      "G01": 4,
+      "G02": 4,
+      "G03": 4,
+      "F01": 4
+    },
+    "failed": {}
+  },
+  "6627deec84b577e6": {
+    "locators": {
+      "username": "placeholder"
+    },
+    "url": "http://127.0.0.1:5055/login",
+    "page_type": "login",
+    "runs": 9,
+    "last_seen": "2026-12-16 21:35:11",
+    "last_result": {
+      "PASS": 17,
+      "SKIPPED": 2
+    },
+    "last_plan": [
+      "Login with the correct username and password",
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Login with a wrong password",
+      "Login with a username that does not exist",
+      "Login with a wrong username and a wrong password",
+      "Login with the username left empty",
+      "Login with the password left empty",
+      "Submit the login form completely empty",
+      "Login with only spaces in both boxes",
+      "Login with a very long username",
+      "Login with special characters (script and SQL injection text)",
+      "The password is hidden while typing",
+      "Pressing Enter submits the login form",
+      "The login page uses a secure (HTTPS) address",
+      "The 'Forgot password' link opens the reset page"
+    ],
+    "worked": {
+      "TC01": 9,
+      "G01": 9,
+      "G02": 9,
+      "G03": 9,
+      "TC02": 9,
+      "TC03": 9,
+      "TC04": 9,
+      "TC05": 9,
+      "TC06": 9,
+      "TC07": 9,
+      "TC11": 9,
+      "G04": 4,
+      "TC08": 4,
+      "TC09": 4,
+      "TC10": 4,
+      "TC12": 4,
+      "TC13": 4
+    },
+    "failed": {}
+  },
+  "5798570037d52e44": {
+    "url": "http://127.0.0.1:5055/about",
+    "page_type": "content",
+    "runs": 8,
+    "last_seen": "2026-12-16 21:35:34",
+    "last_result": {
+      "PASS": 5,
+      "SKIPPED": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Dropdowns open and an option can be chosen"
+    ],
+    "worked": {
+      "G01": 8,
+      "G02": 8,
+      "G03": 8,
+      "D01": 7,
+      "G04": 4
+    },
+    "failed": {
+      "D01": 1
+    }
+  },
+  "a494bd63be891dfc": {
+    "url": "http://127.0.0.1:5055/register",
+    "page_type": "register",
+    "runs": 8,
+    "last_seen": "2026-12-16 21:34:13",
+    "last_result": {
+      "PASS": 5,
+      "SKIPPED": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Submit the form with every field empty"
+    ],
+    "worked": {
+      "G01": 8,
+      "G02": 8,
+      "G03": 8,
+      "F01": 7,
+      "G04": 4,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1,
+      "S04": 1
+    },
+    "failed": {
+      "F01": 1
+    }
+  },
+  "0c61a86df8235072": {
+    "url": "http://127.0.0.1:5055/dashboard",
+    "page_type": "dashboard",
+    "runs": 1,
+    "last_seen": "2026-12-16 18:42:03",
+    "last_result": {
+      "FAIL": 1,
+      "PASS": 2
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads"
+    ],
+    "worked": {
+      "G02": 1,
+      "G03": 1
+    },
+    "failed": {
+      "G01": 1
+    }
+  },
+  "a7a2ea365c7cb255": {
+    "url": "http://127.0.0.1:5055/account",
+    "page_type": "dashboard",
+    "runs": 5,
+    "last_seen": "2026-12-16 19:52:37",
+    "last_result": {
+      "PASS": 4,
+      "SKIPPED": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load"
+    ],
+    "worked": {
+      "G01": 5,
+      "G02": 5,
+      "G03": 5,
+      "G04": 1
+    },
+    "failed": {}
+  },
+  "efb4a2a29abcdbba": {
+    "url": "http://127.0.0.1:5055/profile",
+    "page_type": "dashboard",
+    "runs": 1,
+    "last_seen": "2026-12-16 18:42:19",
+    "last_result": {
+      "FAIL": 1,
+      "PASS": 2
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads"
+    ],
+    "worked": {
+      "G02": 1,
+      "G03": 1
+    },
+    "failed": {
+      "G01": 1
+    }
+  },
+  "16490e08ccf7b45d": {
+    "url": "http://127.0.0.1:5055/my-account",
+    "page_type": "unknown",
+    "runs": 1,
+    "last_seen": "2026-12-16 18:42:28",
+    "last_result": {
+      "FAIL": 1,
+      "PASS": 2
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads"
+    ],
+    "worked": {
+      "G02": 1,
+      "G03": 1
+    },
+    "failed": {
+      "G01": 1
+    }
+  },
+  "d09ec9a358f4f5eb": {
+    "url": "http://127.0.0.1:5055/signin",
+    "page_type": "unknown",
+    "runs": 1,
+    "last_seen": "2026-12-16 18:42:36",
+    "last_result": {
+      "FAIL": 1,
+      "PASS": 2
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads"
+    ],
+    "worked": {
+      "G02": 1,
+      "G03": 1
+    },
+    "failed": {
+      "G01": 1
+    }
+  },
+  "71329d3c445b6336": {
+    "url": "http://127.0.0.1:5055/forgot",
+    "page_type": "password_reset",
+    "runs": 4,
+    "last_seen": "2026-12-16 19:52:22",
+    "last_result": {
+      "PASS": 10,
+      "SKIPPED": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters",
+      "Search with a very long text",
+      "Ask for a password reset with the email left empty",
+      "Ask for a password reset with an invalid email"
+    ],
+    "worked": {
+      "G01": 4,
+      "G02": 4,
+      "G03": 4,
+      "S01": 4,
+      "S02": 4,
+      "R02": 4,
+      "R01": 3,
+      "G04": 1,
+      "S03": 1,
+      "S04": 1
+    },
+    "failed": {}
+  },
+  "029314daceb53b1b": {
+    "url": "https://qa.oattravel.com/",
+    "page_type": "unknown",
+    "runs": 1,
+    "last_seen": "2026-12-16 19:14:46",
+    "last_result": {
+      "FAIL": 1,
+      "PASS": 2
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads"
+    ],
+    "worked": {
+      "G02": 1,
+      "G03": 1
+    },
+    "failed": {
+      "G01": 1
+    }
+  },
+  "a35906c456dfab09": {
+    "url": "https://qa.oattravel.com/account/signin?redirect-uri=https%3A%2F%2Fqa.oattravel.com%2F",
+    "page_type": "dashboard",
+    "runs": 1,
+    "last_seen": "2026-12-16 19:15:21",
+    "last_result": {
+      "FAIL": 1,
+      "PASS": 2
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads"
+    ],
+    "worked": {
+      "G02": 1,
+      "G03": 1
+    },
+    "failed": {
+      "G01": 1
+    }
+  },
+  "c9bd6bb533b2cbc0": {
+    "locators": {
+      "username": "placeholder"
+    },
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+    "page_type": "login",
+    "runs": 7,
+    "last_seen": "2026-12-23 18:25:45",
+    "last_result": {
+      "PASS": 5,
+      "SKIPPED": 1,
+      "INCONCLUSIVE": 3
+    },
+    "last_plan": [
+      "Login with the correct username and password",
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Login with a wrong password",
+      "Login with a username that does not exist",
+      "Login with a wrong username and a wrong password"
+    ],
+    "worked": {
+      "TC01": 5,
+      "G01": 7,
+      "G02": 6,
+      "G03": 6,
+      "TC02": 4,
+      "TC03": 4,
+      "TC04": 3,
+      "TC05": 4,
+      "TC06": 4,
+      "TC07": 4,
+      "TC11": 3,
+      "G05": 4,
+      "TC10": 2,
+      "SEC01": 2,
+      "TC08": 1,
+      "TC09": 1,
+      "TC12": 1,
+      "TC13": 2,
+      "LL01": 3,
+      "LL02": 2,
+      "LL03": 2,
+      "LL05": 2,
+      "LL04": 1
+    },
+    "failed": {
+      "LL04": 2,
+      "LL02": 1,
+      "LL03": 1
+    }
+  },
+  "9f0c33a4330e021f": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index",
+    "page_type": "search",
+    "runs": 4,
+    "last_seen": "2026-12-21 22:16:47",
+    "last_result": {
+      "PASS": 3
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads"
+    ],
+    "worked": {
+      "G01": 4,
+      "G02": 4,
+      "G03": 4,
+      "S01": 3,
+      "S02": 3,
+      "G04": 2,
+      "G05": 2,
+      "S03": 2,
+      "S04": 1,
+      "LL01": 1,
+      "LL02": 1,
+      "LL03": 1,
+      "LL04": 1,
+      "LL05": 1,
+      "LL06": 1,
+      "LL07": 1,
+      "LL08": 1
+    },
+    "failed": {}
+  },
+  "7e5af06f49d4b225": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewAdminModule",
+    "page_type": "search",
+    "runs": 2,
+    "last_seen": "2026-12-16 20:06:18",
+    "last_result": {
+      "PASS": 8,
+      "INCONCLUSIVE": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters",
+      "Submit the form with every field empty"
+    ],
+    "worked": {
+      "G01": 2,
+      "G02": 2,
+      "G03": 2,
+      "S01": 2,
+      "G04": 1,
+      "G05": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {
+      "S02": 1
+    }
+  },
+  "4059bb92c9d0d130": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPimModule",
+    "page_type": "search",
+    "runs": 2,
+    "last_seen": "2026-12-16 20:07:57",
+    "last_result": {
+      "PASS": 8,
+      "INCONCLUSIVE": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters",
+      "Submit the form with every field empty"
+    ],
+    "worked": {
+      "G01": 2,
+      "G02": 2,
+      "G03": 2,
+      "S01": 2,
+      "S02": 2,
+      "G04": 1,
+      "G05": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "fd656e0064ae0fa1": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/leave/viewLeaveModule",
+    "page_type": "search",
+    "runs": 2,
+    "last_seen": "2026-12-16 20:09:54",
+    "last_result": {
+      "PASS": 8,
+      "INCONCLUSIVE": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters",
+      "Submit the form with every field empty"
+    ],
+    "worked": {
+      "G01": 2,
+      "G02": 2,
+      "G03": 2,
+      "S01": 2,
+      "S02": 2,
+      "G04": 1,
+      "G05": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "8259d0d52f9b5d06": {
+    "url": "http://127.0.0.1:5055/contact",
+    "page_type": "search",
+    "runs": 5,
+    "last_seen": "2026-12-16 21:34:01",
+    "last_result": {
+      "PASS": 9,
+      "SKIPPED": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters",
+      "Search with a very long text",
+      "Submit the form with every field empty"
+    ],
+    "worked": {
+      "G01": 5,
+      "G02": 5,
+      "G03": 5,
+      "S01": 5,
+      "S02": 5,
+      "G04": 4,
+      "S03": 4,
+      "S04": 4,
+      "F01": 4
+    },
+    "failed": {}
+  },
+  "095d06d35b551668": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/time/viewTimeModule",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:11:14",
+    "last_result": {
+      "PASS": 8
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "58d32a97040e6abf": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/recruitment/viewRecruitmentModule",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:12:57",
+    "last_result": {
+      "PASS": 8,
+      "INCONCLUSIVE": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters",
+      "Submit the form with every field empty"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "f9d37e6c566de77a": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewMyDetails",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:14:36",
+    "last_result": {
+      "PASS": 8,
+      "INCONCLUSIVE": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters",
+      "Submit the form with every field empty"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "0a9fc3e29e9f9f82": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/pim/contactDetails/empNumber/7",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:16:25",
+    "last_result": {
+      "PASS": 8,
+      "INCONCLUSIVE": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters",
+      "Submit the form with every field empty"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "0d93be57d6e99f3d": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewEmergencyContacts/empNumber/7",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:18:05",
+    "last_result": {
+      "PASS": 8
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "48f1c029b0becaa2": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/performance/viewPerformanceModule",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:20:52",
+    "last_result": {
+      "PASS": 8,
+      "INCONCLUSIVE": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters",
+      "Submit the form with every field empty"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "d2344882ed78093d": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/directory/viewDirectory",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:23:13",
+    "last_result": {
+      "PASS": 8
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "17f4dd38aa12e2ec": {
+    "locators": {
+      "username": "placeholder"
+    },
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/maintenance/viewMaintenanceModule",
+    "page_type": "login",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:27:15",
+    "last_result": {
+      "PASS": 14,
+      "SKIPPED": 1
+    },
+    "last_plan": [
+      "Login with the correct username and password",
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Login with a wrong password",
+      "Login with a username that does not exist",
+      "Login with a wrong username and a wrong password",
+      "Login with the username left empty",
+      "Login with the password left empty",
+      "Submit the login form completely empty",
+      "Login with special characters (script and SQL injection text)",
+      "The password is hidden while typing",
+      "The login page uses a secure (HTTPS) address"
+    ],
+    "worked": {
+      "TC01": 1,
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G05": 1,
+      "TC02": 1,
+      "TC03": 1,
+      "TC04": 1,
+      "TC05": 1,
+      "TC06": 1,
+      "TC07": 1,
+      "TC10": 1,
+      "TC11": 1,
+      "SEC01": 1
+    },
+    "failed": {}
+  },
+  "9e9901e025a38c16": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/claim/viewClaimModule",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:29:34",
+    "last_result": {
+      "PASS": 8,
+      "INCONCLUSIVE": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters",
+      "Submit the form with every field empty"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "1ffd45bb3b2eb907": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/buzz/viewBuzz",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:31:14",
+    "last_result": {
+      "PASS": 8
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "1a5dfda62fefca14": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewDependents/empNumber/7",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:33:07",
+    "last_result": {
+      "PASS": 8
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "1eb3b3f9a9c0303b": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewImmigration/empNumber/7",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:34:41",
+    "last_result": {
+      "PASS": 8
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "d7d47b50f2ddf3e3": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewJobDetails/empNumber/7",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:36:22",
+    "last_result": {
+      "PASS": 8
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "35dec8594bd42568": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewSalaryList/empNumber/7",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:38:00",
+    "last_result": {
+      "PASS": 8
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "9fa63bfd2d925f04": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewReportToDetails/empNumber/7",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:40:00",
+    "last_result": {
+      "PASS": 8
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "01bf3b48ef67b0ce": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewQualifications/empNumber/7",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:41:46",
+    "last_result": {
+      "PASS": 8
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "3593e94bba17a3e3": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewMemberships/empNumber/7",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-16 20:43:20",
+    "last_result": {
+      "PASS": 8
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1
+    },
+    "failed": {}
+  },
+  "2c7f30ce023911dc": {
+    "url": "http://127.0.0.1:5055/account",
+    "page_type": "dashboard",
+    "runs": 3,
+    "last_seen": "2026-12-16 21:35:22",
+    "last_result": {
+      "PASS": 4,
+      "SKIPPED": 2
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Submit the form with every field empty"
+    ],
+    "worked": {
+      "G01": 3,
+      "G02": 3,
+      "G03": 3,
+      "G04": 3
+    },
+    "failed": {}
+  },
+  "2d97860cd12b8efa": {
+    "url": "http://127.0.0.1:5055/candidates",
+    "page_type": "form",
+    "runs": 3,
+    "last_seen": "2026-12-16 21:35:47",
+    "last_result": {
+      "PASS": 5,
+      "SKIPPED": 2
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Dropdowns open and an option can be chosen",
+      "Submit the form with every field empty"
+    ],
+    "worked": {
+      "G01": 3,
+      "G02": 3,
+      "G03": 3,
+      "G04": 3,
+      "D01": 3
+    },
+    "failed": {}
+  },
+  "21458653ca023476": {
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewAdminModule",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-17 00:51:03",
+    "last_result": {
+      "PASS": 6,
+      "SKIPPED": 1,
+      "ERROR": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Dropdowns open and an option can be chosen",
+      "Submit the form with every field empty",
+      "Enter a search term in the Search field"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "D01": 1
+    },
+    "failed": {}
+  },
+  "6d9398fa65c8e00a": {
+    "url": "https://qa.oattravel.com/",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-21 17:06:23",
+    "last_result": {
+      "PASS": 4
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1
+    },
+    "failed": {}
+  },
+  "70c7ac4aa53a012b": {
+    "url": "http://127.0.0.1:5077/",
+    "page_type": "search",
+    "runs": 1,
+    "last_seen": "2026-12-21 17:49:04",
+    "last_result": {
+      "PASS": 10
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Dropdowns open and an option can be chosen",
+      "Search for a common word",
+      "Search with the box left empty",
+      "Search with special characters",
+      "Search with a very long text"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "G05": 1,
+      "D01": 1,
+      "S01": 1,
+      "S02": 1,
+      "S03": 1,
+      "S04": 1
+    },
+    "failed": {}
+  },
+  "e0ae0217d988d408": {
+    "locators": {
+      "username": "label"
+    },
+    "url": "http://127.0.0.1:5077/login",
+    "page_type": "login",
+    "runs": 5,
+    "last_seen": "2026-12-21 21:53:10",
+    "last_result": {
+      "PASS": 17,
+      "SKIPPED": 2
+    },
+    "last_plan": [
+      "Login with the correct username and password",
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Login with a wrong password",
+      "Login with a username that does not exist",
+      "Login with a wrong username and a wrong password",
+      "Login with the username left empty",
+      "Login with the password left empty",
+      "Submit the login form completely empty",
+      "Login with only spaces in both boxes",
+      "Login with a very long username",
+      "Login with special characters (script and SQL injection text)",
+      "The password is hidden while typing",
+      "Pressing Enter submits the login form",
+      "The login page uses a secure (HTTPS) address",
+      "The 'Forgot password' link opens the reset page"
+    ],
+    "worked": {
+      "TC01": 5,
+      "G01": 5,
+      "G02": 5,
+      "G03": 5,
+      "G04": 5,
+      "TC02": 5,
+      "TC03": 5,
+      "TC04": 5,
+      "TC05": 5,
+      "TC06": 5,
+      "TC07": 5,
+      "TC08": 5,
+      "TC09": 5,
+      "TC10": 5,
+      "TC11": 5,
+      "TC12": 5,
+      "TC13": 5
+    },
+    "failed": {}
+  },
+  "bc99d69bee4d1618": {
+    "url": "http://127.0.0.1:5077/forgot",
+    "page_type": "password_reset",
+    "runs": 1,
+    "last_seen": "2026-12-21 17:50:38",
+    "last_result": {
+      "PASS": 6,
+      "SKIPPED": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Ask for a password reset with the email left empty",
+      "Ask for a password reset with an invalid email"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "R01": 1,
+      "R02": 1
+    },
+    "failed": {}
+  },
+  "535844a89603453c": {
+    "url": "http://127.0.0.1:5077/dashboard",
+    "page_type": "dashboard",
+    "runs": 1,
+    "last_seen": "2026-12-21 17:50:48",
+    "last_result": {
+      "PASS": 4,
+      "SKIPPED": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1
+    },
+    "failed": {}
+  },
+  "cd40cad0c9834107": {
+    "url": "http://127.0.0.1:5077/contact",
+    "page_type": "form",
+    "runs": 1,
+    "last_seen": "2026-12-21 17:51:01",
+    "last_result": {
+      "PASS": 5,
+      "SKIPPED": 1
+    },
+    "last_plan": [
+      "The page opens without a server error",
+      "The page has a title",
+      "No JavaScript errors while the page loads",
+      "Links on this page are not broken",
+      "Images on this page load",
+      "Submit the form with every field empty"
+    ],
+    "worked": {
+      "G01": 1,
+      "G02": 1,
+      "G03": 1,
+      "G04": 1,
+      "F01": 1
+    },
+    "failed": {}
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "signature": "0f377e5c8d0da3f7",
+  "items": [
+    {
+      "id": "LL01",
+      "name": "Submit the login form with both fields empty",
+      "expected": "The page should display validation messages indicating that the username and password are required.",
+      "action": "click",
+      "target": "Login",
+      "value": "",
+      "check": {
+        "type": "text_appears",
+        "value": "Required"
+      },
+      "stats": {
+        "PASS": 4
+      }
+    },
+    {
+      "id": "LL02",
+      "name": "Enter a username",
+      "expected": "The username field should accept and display the entered text.",
+      "action": "fill",
+      "target": "Username",
+      "value": "Admin",
+      "check": {
+        "type": "field_value",
+        "value": "Admin"
+      },
+      "stats": {
+        "PASS": 3,
+        "FAIL": 1
+      }
+    },
+    {
+      "id": "LL03",
+      "name": "Enter a password",
+      "expected": "The password field should accept the entered text and mask its characters.",
+      "action": "fill",
+      "target": "Password",
+      "value": "TestPassword123",
+      "check": {
+        "type": "field_value",
+        "value": "TestPassword123"
+      },
+      "stats": {
+        "PASS": 3,
+        "FAIL": 1
+      }
+    },
+    {
+      "id": "LL04",
+      "name": "Open the OrangeHRM, Inc link",
+      "expected": "The link should navigate to the associated OrangeHRM website.",
+      "action": "click",
+      "target": "OrangeHRM, Inc",
+      "value": "",
+      "check": {
+        "type": "url_contains",
+        "value": "orangehrm"
+      },
+      "stats": {
+        "PASS": 4
+      }
+    }
+  ],
+  "saved_at": 1797448290.218883,
+  "updated_at": 1797870773.189904,
+  "confidence": 0.862,
+  "runs": 4,
+  "page_type": "login",
+  "source": "chatgpt_web",
+  "example_url": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+  "last_used": 1797871428.7328155
+}
