@@ -16,7 +16,7 @@ from .browser_utils import BrowserSession, body_text, host_of, normalize_url, sa
 from .classifier.page_classifier import CHALLENGE_RE
 from .config import RUNS_DIR, RunOptions
 from .executor import CRASH_RE, LOGIN_PATH_RE, Evidence, Executor, _validation_blocked
-from .healing import find_by_text, find_password, find_submit, find_username, first_visible
+from .healing import find_by_text, find_password, find_search_box, find_submit, find_username, first_visible
 from .llm import make_transport
 from .models import FAIL, INCONCLUSIVE, PASS, SKIPPED, SMOKE, TestCase, TestResult
 from .page_inspector import inspect, label_of
@@ -595,6 +595,26 @@ class ScriptedRun:
             secs = max(0.0, min(float(value or 2), 60))
             page.wait_for_timeout(int(secs * 1000))
             return True, f"Waited {secs:g} s", {}
+
+        if do == "search":
+            box = find_search_box(page) or self._find_wait(page, "search", "field", 3)
+            if box is None:
+                return False, (f"Could not find a search box on the page ({page.url}). "
+                               f"What the page has: {self._near(page, JS_FIELDS)}."), {"missing": "search box"}
+            if self.watch:
+                self._mark(box)
+                self._pause(page, 900)
+            try:
+                box.fill(value)
+                box.press("Enter")
+                page.wait_for_timeout(700)
+                settle(page, 6000)
+            finally:
+                if self.watch:
+                    self._unmark(box)
+            shown = "nothing" if value == "" else self._shown(raw_value) if len(value) <= 60 else f"a {len(value)}-character text"
+            ev.step(f"Searched for {shown}")
+            return True, f"Searched for {shown}", {}
 
         if do == "scroll":
             if target:

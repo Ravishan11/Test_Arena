@@ -8,6 +8,10 @@ import time
 
 USER_RE = re.compile(r"user\s*name|username|user\s*id|e-?mail|login|phone|mobile|account", re.I)
 TEXTISH = "input:not([type]), input[type=text], input[type=email], input[type=tel]"
+# a username box: any typable input (never password, buttons, checkboxes...), a textarea or contenteditable
+USER_BOX_CSS = ("input:not([type=password]):not([type=button]):not([type=submit]):not([type=reset])"
+                ":not([type=checkbox]):not([type=radio]):not([type=file]):not([type=image]):not([type=hidden]),"
+                " textarea, [contenteditable=''], [contenteditable=true]")
 
 
 def first_visible(loc, limit: int = 10):
@@ -47,10 +51,15 @@ def find_username(page, preferred: str | None = None):
     ]
     if preferred:
         strategies.sort(key=lambda s: 0 if s[0] == preferred else 1)
+    typable = page.locator(USER_BOX_CSS)
     for name, make in strategies:
+        # Only a box you can type into counts: a label like "Login" also matches
+        # <form aria-label="Login"> or a "login" submit button, which cannot be filled.
+        # The filter is part of the locator itself, so a page that re-renders between
+        # finding and typing can never shift a form or button into the returned slot.
         try:
-            el = first_visible(make())
-            if el is not None and (el.get_attribute("type") or "text").lower() != "password":
+            el = first_visible(make().and_(typable))
+            if el is not None:
                 return el, name
         except Exception:
             continue
@@ -93,16 +102,15 @@ def find_field(page, target: str):
     if not t:
         return None
     loose = re.compile(re.escape(t), re.I)
+    typable = page.locator(USER_BOX_CSS + ", input[type=password]")
     for make in (lambda: page.get_by_role("textbox", name=t), lambda: page.get_by_role("searchbox", name=t),
                  lambda: page.get_by_label(t), lambda: page.get_by_placeholder(t),
                  lambda: page.get_by_role("textbox", name=loose), lambda: page.get_by_role("searchbox", name=loose),
                  lambda: page.get_by_label(loose), lambda: page.get_by_placeholder(loose)):
         try:
-            loc = make()
-            for i in range(min(loc.count(), 10)):
-                el = loc.nth(i)
-                if el.is_visible() and el.evaluate(FILLABLE_JS):
-                    return el
+            el = first_visible(make().and_(typable))
+            if el is not None:
+                return el
         except Exception:
             continue
     # a label next to the box ("Username" above an unlabeled input): the first box after that text

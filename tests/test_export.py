@@ -122,3 +122,27 @@ def test_export_endpoint(client):
     assert j["tests"] == 8 and len(j["features"]) == 6 and j["scripts"]["java"]["filename"] == "TestArenaTest.java"
     assert client.get("/api/run/missing/export").status_code == 404
     assert client.get("/api/run/..%2Fx/export").status_code == 404
+
+
+def test_generated_bdd_reads_back_in_tab_2(tmp_path):
+    """Every step of the exported features is understood by the tab 2 reader, with the same values."""
+    from testarena.testcases import parse_text
+    rep = _auto_report()
+    rep["results"].append(_result("P1-S03", "Search with special characters", "search", {"term": "x"}))
+    (tmp_path / "report.json").write_text(json.dumps(rep), encoding="utf-8")
+    text = "\n".join(f["text"] for f in export_run(tmp_path)["features"])
+    cases = [compile_case(c) for c in parse_text(text)]
+    assert cases and not [c["id"] for c in cases if c["not_understood"]]
+    acts = [(a["do"], a["target"], a["value"]) for c in cases for a in c["actions"]]
+    assert ("search", "", "<>\"'%;()&+") in acts
+    assert ("fill", "username", "   ") in acts and ("fill", "password", "Wrong_Pass_93!") in acts
+
+
+def test_click_prefers_buttons_over_text(tmp_path):
+    # A "Login" heading above a "Login" button: the button must be clicked, in every language.
+    (tmp_path / "report.json").write_text(json.dumps(_auto_report()), encoding="utf-8")
+    scripts = export_run(tmp_path)["scripts"]
+    assert "for loc in kinds:" in scripts["python"]["text"]
+    assert "for (const loc of kinds)" in scripts["javascript"]["text"]
+    assert "for (Locator loc : kinds)" in scripts["java"]["text"]
+    assert "foreach (var loc in kinds)" in scripts["csharp"]["text"]

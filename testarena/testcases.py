@@ -10,7 +10,7 @@ import zipfile
 from xml.etree import ElementTree as ET
 
 ACTIONS = {"goto", "open_page", "click", "fill", "select", "check", "uncheck", "press", "wait", "login",
-           "hover", "scroll", "verify_text", "verify_element", "verify_url", "verify_title", "verify_page",
+           "hover", "scroll", "search", "verify_text", "verify_element", "verify_url", "verify_title", "verify_page",
            "verify_logged_in", "verify_error", "verify_enabled", "note"}
 
 # credentials are only placeholders here; the runner swaps in the real ones and never shows them
@@ -67,7 +67,8 @@ _SUBJ = (r"(i|we|they|the\s+user|a\s+user|user|the\s+customer|customer|the\s+adm
 _VERBS = {"enter", "type", "input", "fill", "provide", "click", "tap", "press", "hit", "select", "choose", "pick",
           "open", "navigate", "go", "visit", "launch", "check", "tick", "uncheck", "untick", "submit", "log", "sign",
           "hover", "scroll", "wait", "clear", "leave", "refresh", "reload", "login", "browse", "access", "load",
-          "double-click", "toggle", "expand", "key", "write", "put", "insert", "add", "keep", "mark", "deselect"}
+          "double-click", "toggle", "expand", "key", "write", "put", "insert", "add", "keep", "mark", "deselect",
+          "search"}
 _IRREGULAR = {"went": "go", "goes": "go", "chose": "choose", "chosen": "choose", "submitted": "submit",
               "logged": "log", "logs": "log", "tapped": "tap", "hit": "hit", "put": "put", "left": "leave",
               "kept": "keep", "keyed": "key", "browsed": "browse", "signs": "sign", "signed": "sign"}
@@ -148,6 +149,37 @@ def _value(raw: str) -> str:
     return cred or raw
 
 
+def _spoken_value(raw: str):
+    """A typed value written out in words, as the BDD export writes it: '"abc"', 'nothing', 'only spaces',
+    'a 500-character text', 'the valid username'. -> the value, or None when raw is none of these."""
+    r = (raw or "").strip().strip(".;,")
+    m = _QUOTED.fullmatch(r)
+    if m:
+        return next(g for g in m.groups() if g is not None)
+    low = r.lower()
+    if low in ("nothing", "empty", "an empty value"):
+        return ""
+    if low == "only spaces":
+        return "   "
+    m = re.fullmatch(r"an?\s+(\d{1,5})-character\s+text", low)
+    if m:
+        return "a" * int(m.group(1))
+    if re.fullmatch(r"the\s+(valid|correct)\s+(user\s*name|user\s*id|e-?mail)", low):
+        return USERNAME
+    if re.fullmatch(r"the\s+(valid|correct)\s+password", low):
+        return PASSWORD
+    return None
+
+
+# Page checks TestArena runs itself (export writes them as Then-lines). Following your test cases, the bot can't
+# measure these, so a person checks them - rather than reading them as "an element called X is (not) shown".
+_BOT_ONLY_CHECK = re.compile(
+    r"javascript\s+errors?|every\s+link\s+on\s+the\s+page|no\s+image\s+on\s+the\s+page|"
+    r"typed\s+characters\s+show\s+as\s+dots|chosen\s+option\s+stays\s+selected|page\s+keeps\s+working|"
+    r"^no\s+pop-?\s*up\s+appears|page\s+asking\s+for\s+my\s+e-?mail|no\s+reset\s+e-?mail\s+is\s+sent|"
+    r"page\s+has\s+a\s+title\s+in\s+the\s+browser\s+tab", re.I)
+
+
 def act(do: str, text: str, target: str = "", value: str = "", negate: bool = False) -> dict:
     return {"do": do, "target": target, "value": value, "negate": negate, "text": text}
 
@@ -161,6 +193,8 @@ def parse_expectation(line: str):
     s = _VERIFY_LEAD.sub("", raw)
     s = _SHOULD_LEAD.sub("", s).strip().rstrip(".")
     s = re.sub(rf"^{_SUBJ}\s+(can\s+)?(sees?|saw|gets?|receives?|views?)\s+", "see ", s, flags=re.I)   # BDD: "I see ..."
+    if _BOT_ONLY_CHECK.search(s):
+        return None
     if re.search(r"\s+and\s+|;\s*", s):
         # "User is logged in and "Hello" is displayed" = two checks (an "and" inside quotes stays put)
         held = []
@@ -174,7 +208,8 @@ def parse_expectation(line: str):
     low = s.lower()
     q = quoted(s)
 
-    m = re.search(r"\b(url|address|link)\b.*?\b(contains?|has|includes?|is|be|ends?\s+with|changes?\s+to)\s+(\S+)", s, re.I)
+    m = re.search(r"\b(url|address|link)\b.*?\b(contains?|has|includes?|is|be|(?:ends?|starts?|begins?)\s+with|"
+                  r"changes?\s+to)\s+(\S+)", s, re.I)
     if m:
         return [act("verify_url", raw, value=(q[0] if q else m.group(3)).strip(".,'\""), negate=neg)]
     if re.search(r"\b(page\s+)?title\b", low) and q:
@@ -303,12 +338,26 @@ def parse_step(line: str):
     if m:
         return [act("hover", raw, target=clean_target(m.group("t")))]
 
+    # searching: "Search for "shoes"", "Search with the box left empty"
+    if re.match(r"^search\s+(with\s+)?(the\s+|an\s+)?(empty\s+)?(search\s+)?(box|field|bar)\s*(left\s+)?(empty|blank)?\s*$",
+                low) and re.search(r"empty|blank", low):
+        return [act("search", raw, value="")]
+    m = re.match(r"^search\s+(for|with)\s+(?P<v>.+)$", s, re.I)
+    if m:
+        v = _spoken_value(m.group("v"))
+        return [act("search", raw, value=v if v is not None else _value(m.group("v")))]
+
     # typing
     m = re.match(r"^(leave|keep)\s+(the\s+)?(?P<f>.+?)\s+(field\s+|box\s+)?(as\s+)?(empty|blank)\b", s, re.I) or \
         re.match(r"^(clear)\s+(the\s+)?(?P<f>.+?)(\s+field)?$", s, re.I)
     if m:
         return [act("fill", raw, target=_field_for(m.group("f")), value="")]
     verb = r"(enter|type|input|fill(\s+in)?|fill\s+out|provide|key\s*in|write|put|give|insert|add)"
+    # 'Enter "abc" as the username' / 'Enter nothing as the password': the value first, then the field
+    m = re.match(rf"^{verb}\s+(?P<v>.+?)\s+(as|for)\s+(the\s+|my\s+)?(?P<f>user\s*name|user\s*id|password|"
+                 rf"e-?mail(\s+address)?)(\s+(field|box))?$", s, re.I)
+    if m and _spoken_value(m.group("v")) is not None:
+        return [act("fill", raw, target=_field_for(m.group("f")), value=_spoken_value(m.group("v")))]
     m = re.match(rf"^{verb}\s+(?P<rest>.+)$", s, re.I)
     if m and len(quoted(m.group("rest"))) >= 2 and re.search(r"\band\b|,", m.group("rest")):
         several = _multi_fill(m.group("rest"), raw)        # 'enter username "a" and password "b"'
@@ -339,6 +388,8 @@ def parse_step(line: str):
             return out
 
     # choosing
+    if re.search(r"\b(each|every|all)\s+(the\s+)?(drop-?\s*downs?|dropdowns?|lists?|menus?)\b", low):
+        return None                     # "choose an option in each dropdown": no single dropdown to name - not guessed
     m = re.match(r"^(select|choose|pick)\s+(?P<v>.+?)\s+(from|in|under|on)\s+(the\s+)?(?P<f>.+?)(\s+(drop-?\s*down|dropdown|list|menu|combo\s*box))?$",
                  s, re.I)
     if m and not re.search(r"\b(check\s*box|checkbox|radio)\b", s, re.I):

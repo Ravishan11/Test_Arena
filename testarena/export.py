@@ -61,7 +61,9 @@ def _say(v) -> str:
         return "only spaces"
     if len(v) > 60:
         return f"a {len(v)}-character text"
-    return '"' + v.replace('"', '\\"') + '"'
+    # Gherkin has no escape for a quote inside a quoted value: a value holding " is written in curly quotes
+    # (TestArena's reader takes both), so the step still reads back as exactly that value.
+    return f"“{v}”" if '"' in v and "”" not in v else f'"{v}"'
 
 
 def _one_line(s) -> str:
@@ -116,15 +118,16 @@ def _autonomous(sc: _Scenario, c: dict, tpl: dict | None, steps: list):
             sc.g("Then", "the chosen option stays selected")
             sc.op("expect_dropdowns_work")
         elif check == "empty_submit":
-            sc.g("When", "I submit the form with every field empty")
-            sc.g("Then", "the form is not accepted and shows what is missing")
+            sc.g("When", "I click the submit button")          # nothing typed first: every field is still empty
+            sc.g("Then", "an error message is shown")
             sc.op("submit_form")
             sc.op("expect_rejected", url)
         elif check == "reset_validation":
             v = (tpl or {}).get("data", {}).get("value", data.get("value", ""))
             sc.g("When", "I leave the email box empty" if v == "" else f"I enter {_say(v)} in the email box")
-            sc.g("And", "I submit the form")
-            sc.g("Then", "an error is shown and no reset email is sent")
+            sc.g("And", "I click the submit button")
+            sc.g("Then", "an error message is shown")
+            sc.g("And", "no reset email is sent")
             sc.op("fill_email", v)
             sc.op("submit_form")
             sc.op("expect_rejected", url)
@@ -170,7 +173,7 @@ def _autonomous(sc: _Scenario, c: dict, tpl: dict | None, steps: list):
             sc.g("And", "I click the sign-in button")
             sc.op("submit_login")
         if mode == "valid":
-            sc.g("Then", "I am logged in and leave the login page")
+            sc.g("Then", "I should be logged in")
             sc.op("expect_logged_in", True)
         else:
             sc.g("Then", "I am not logged in")
@@ -258,6 +261,8 @@ def _scripted_ops(sc: _Scenario, a: dict, start_url: str, direct: dict):
         sc.op("hover", t) if t else sc.op("scroll", v or "down")
     elif do == "hover":
         sc.op("hover", t)
+    elif do == "search":
+        sc.op("search", _value(v))
     elif do == "login":
         bad = v == "invalid"
         sc.op("fill_username", FAKE if bad else USER)
@@ -396,14 +401,17 @@ _JS = {
                "const h = [...document.querySelectorAll('h1, h2')].map(e => e.innerText).join(' '); "
                "return (location.href + ' ' + document.title + ' ' + h).toLowerCase().replace(/[^a-z0-9]/g, '').includes(n); }",
     "RESET_JS": "() => /forgot|reset|recover/i.test(location.href + ' ' + document.body.innerText) && "
-                "[...document.querySelectorAll('input[type=email], input[type=text]')].some(e => e.offsetWidth || e.offsetHeight)",
+                "[...document.querySelectorAll('input[type=email], input[type=text], input:not([type])')]"
+                ".some(e => e.offsetWidth || e.offsetHeight)",
     "LINKS_JS": "() => [...new Set([...document.querySelectorAll('a[href]')].map(a => a.href).filter(h => /^https?:/i.test(h) && "
                 "!/log-?out|sign-?out|delete|remove|unsubscribe|cancel|checkout|pay/i.test(h)))]",
     "LOCAL_SITE": r"^https?://(localhost|127\.0\.0\.1|\[::1\])(:|/|$)",
     "IMAGES_JS":"() => [...document.images].filter(i => i.src && i.complete && i.naturalWidth === 0).map(i => i.src)",
     "USER_CSS": "input[type=email], input[autocomplete=username], input[name*=user i], input[id*=user i], "
-                "input[name*=email i], input[id*=email i], input[name*=login i], form:has(input[type=password]) input[type=text]",
-    "EMAIL_CSS": "input[type=email], input[name*=email i], input[id*=email i], input[name*=user i], input[type=text]",
+                "input[name*=email i], input[id*=email i], input[name*=login i], form:has(input[type=password]) input[type=text], "
+                "form:has(input[type=password]) input:not([type])",
+    "EMAIL_CSS": "input[type=email], input[name*=email i], input[id*=email i], input[name*=user i], input[type=text], "
+                 "input:not([type])",
     "SEARCH_CSS": "input[type=search], input[name=q], input[name*=search i], input[id*=search i], "
                   "input[placeholder*=search i], [role=searchbox]",
 }
@@ -715,8 +723,14 @@ def expect_page_works(page):
 
 
 def click(page, text):
-    _visible(page.get_by_role("button", name=text).or_(page.get_by_role("link", name=text))
-             .or_(page.get_by_text(text))).click()
+    """Buttons first, then links, then any text: a heading that repeats a button's caption is never clicked."""
+    kinds = [page.get_by_role("button", name=text), page.get_by_role("link", name=text), page.get_by_text(text)]
+    _visible(kinds[0].or_(kinds[1]).or_(kinds[2])).wait_for()
+    for loc in kinds:
+        shown = loc.filter(visible=True)
+        if shown.count():
+            shown.first.click()
+            break
     page.wait_for_load_state("domcontentloaded")
 
 
@@ -938,8 +952,13 @@ async function expectPageWorks(page«P») {
   expect(dialogs, 'A pop-up appeared').toEqual([]);
 }
 async function click(page«P», text«S») {
-  await visible(page.getByRole('button', { name: text }).or(page.getByRole('link', { name: text }))
-    .or(page.getByText(text))).click();
+  // buttons first, then links, then any text: a heading that repeats a button's caption is never clicked
+  const kinds = [page.getByRole('button', { name: text }), page.getByRole('link', { name: text }), page.getByText(text)];
+  await visible(kinds[0].or(kinds[1]).or(kinds[2])).waitFor();
+  for (const loc of kinds) {
+    const shown = loc.filter({ visible: true });
+    if (await shown.count()) { await shown.first().click(); break; }
+  }
   await page.waitForLoadState('domcontentloaded');
 }
 async function goToPage(page«P», name«S») {
@@ -1185,8 +1204,14 @@ public class TestArenaTest {
     }
 
     void click(String text) {
-        visible(page.getByRole(AriaRole.BUTTON, named(text)).or(page.getByRole(AriaRole.LINK, named(text)))
-            .or(page.getByText(text))).click();
+        // buttons first, then links, then any text: a heading that repeats a button's caption is never clicked
+        Locator[] kinds = { page.getByRole(AriaRole.BUTTON, named(text)), page.getByRole(AriaRole.LINK, named(text)),
+            page.getByText(text) };
+        visible(kinds[0].or(kinds[1]).or(kinds[2])).waitFor();
+        for (Locator loc : kinds) {
+            Locator shown = loc.filter(new Locator.FilterOptions().setVisible(true));
+            if (shown.count() > 0) { shown.first().click(); break; }
+        }
         page.waitForLoadState(LoadState.DOMCONTENTLOADED);
     }
 
@@ -1438,8 +1463,15 @@ public class TestArenaTests : PageTest
 
     async Task Click(string text)
     {
-        await Visible(Page.GetByRole(AriaRole.Button, new() { Name = text }).Or(Page.GetByRole(AriaRole.Link, new() { Name = text }))
-            .Or(Page.GetByText(text))).ClickAsync();
+        // buttons first, then links, then any text: a heading that repeats a button's caption is never clicked
+        ILocator[] kinds = { Page.GetByRole(AriaRole.Button, new() { Name = text }), Page.GetByRole(AriaRole.Link, new() { Name = text }),
+            Page.GetByText(text) };
+        await Visible(kinds[0].Or(kinds[1]).Or(kinds[2])).WaitForAsync();
+        foreach (var loc in kinds)
+        {
+            var shown = loc.Filter(new() { Visible = true });
+            if (await shown.CountAsync() > 0) { await shown.First.ClickAsync(); break; }
+        }
         await Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
     }
 

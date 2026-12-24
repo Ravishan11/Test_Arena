@@ -1,33 +1,78 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>TestArena brain</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestArena brain</title>
 <style>
- body{font-family:system-ui,Segoe UI,sans-serif;margin:0;color:#1f2328;background:#f6f8fa}
- header{background:#24292f;color:#fff;padding:14px 24px;display:flex;gap:12px;align-items:baseline}
- header h1{margin:0;font-size:20px} header a{color:#9ecbff;font-size:14px} .ver{opacity:.7;font-size:13px}
- main{max-width:1100px;margin:24px auto;padding:0 16px}
- section{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:14px 18px;margin-bottom:14px}
- h2{font-size:16px;margin:0 0 4px} .sub{color:#57606a;font-size:13px}
- table{border-collapse:collapse;width:100%;margin-top:8px;font-size:14px}
- td,th{border-bottom:1px solid #eaeef2;padding:6px;text-align:left;vertical-align:top}
- .p{color:#1a7f37}.f{color:#cf222e}.s{color:#6e7781}
+ :root{--bg:#f3f5fb;--ink:#0f172a;--ink-2:#334155;--muted:#64748b;--line:#e2e8f0;--brand:#4f46e5;--brand-2:#7c3aed;--brand-soft:#eef2ff;
+       --pass:#16a34a;--pass-bg:#dcfce7;--fail:#dc2626;--fail-bg:#fee2e2;--skip:#64748b;--skip-bg:#f1f5f9;--r:14px;
+       --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.18);--mono:"Cascadia Code",Consolas,monospace}
+ *{box-sizing:border-box}
+ body{margin:0;font:14.5px/1.5 "Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+ .top{background:radial-gradient(1200px 380px at 85% -60%,rgba(124,58,237,.55),transparent 60%),
+        radial-gradient(900px 300px at 0% -40%,rgba(13,148,136,.45),transparent 60%),#0b1224;color:#fff;padding:18px 0 92px}
+ .bar,.hero,main{max-width:1180px;margin:0 auto;padding:0 24px}
+ .bar{display:flex;align-items:center;gap:14px}
+ .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center}
+ .brand h1{margin:0;font-size:19px} .brand small{display:block;color:#94a3b8;font-size:12.5px}
+ .pill{font:600 11.5px/1 var(--mono);padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:#cbd5e1;border:1px solid rgba(255,255,255,.12)}
+ .ghost{margin-left:auto;display:inline-flex;gap:8px;align-items:center;color:#e2e8f0;text-decoration:none;font-weight:600;font-size:13.5px;padding:8px 14px;
+        border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04)}
+ .ghost:hover{background:rgba(255,255,255,.12)}
+ .hero{margin-top:26px} .hero h2{margin:0;font-size:27px} .hero p{margin:6px 0 0;color:#a5b4cb;max-width:760px}
+ main{margin-top:-64px;margin-bottom:40px}
+ .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+ .kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+ .kpi b{display:block;font-size:28px;letter-spacing:-.5px} .kpi span{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+ section{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+ .sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ h3{margin:0;font-size:16px;text-transform:capitalize}
+ .host{font:12.5px var(--mono);color:var(--muted)}
+ .tag{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--brand-soft);color:#3730a3}
+ .conf{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);font-weight:600}
+ .meter{width:120px;height:8px;border-radius:999px;background:#eef1f7;overflow:hidden}
+ .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+ .sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+ table{border-collapse:separate;border-spacing:0;width:100%;margin-top:12px;font-size:13.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+ th{background:#f8fafc;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;font-weight:700}
+ td,th{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+ tr:last-child td{border-bottom:0} tr:hover td{background:#fafbff}
+ code{font:12.5px var(--mono);background:#f1f5f9;padding:2px 6px;border-radius:6px;color:var(--ink-2)}
+ .b{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;margin-right:4px}
+ .p{background:var(--pass-bg);color:var(--pass)} .f{background:var(--fail-bg);color:var(--fail)} .s{background:var(--skip-bg);color:var(--skip)}
+ .empty{text-align:center;padding:48px 20px;color:var(--muted)} .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 </style></head><body>
-<header><h1>TestArena brain</h1><span class="ver">{{ version }}</span><a href="/">&larr; back to testing</a></header>
+<div class="top">
+  <div class="bar">
+    <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="brand"><h1>TestArena</h1><small>The brain</small></div>
+    <span class="pill">{{ version }}</span>
+    <a class="ghost" href="/">&larr; Back to testing</a>
+  </div>
+  <div class="hero">
+    <h2>What the bot has learned</h2>
+    <p>A kind of page that is already here is not sent to the AI again. Tests that keep working move to the top, and tests whose element is never found are dropped.</p>
+  </div>
+</div>
 <main>
-<p class="sub">What the bot has learned. A kind of page that is already here is not sent to the AI again; tests that
-keep working move to the top, and tests whose element is never found are dropped. Pages remembered: {{ pages }}.</p>
-{% if not plans %}<section>Nothing learned yet. Run a test with an AI option switched on.</section>{% endif %}
-{% for p in plans %}
-<section>
-  <h2>{{ p.page_type or 'page' }} pages &middot; {{ p.host }}</h2>
-  <div class="sub">{{ p['items']|length }} test(s) &middot; confidence {{ '%.0f'|format((p.confidence or 0) * 100) }}%
-    &middot; used in {{ p.runs or 0 }} run(s) &middot; learned from {{ p.source or '?' }} &middot; last updated {{ p.updated }}</div>
-  <table><tr><th>Test</th><th>Does</th><th>Checks</th><th>Results so far</th></tr>
-  {% for it in p['items'] %}{% set st = it.stats or {} %}
-  <tr><td>{{ it.name }}</td><td>{{ it.action }} {% if it.target %}'{{ it.target }}'{% endif %}</td>
-      <td>{{ it.check.type }}{% if it.check.value %}: '{{ it.check.value }}'{% endif %}</td>
-      <td><span class="p">{{ st.PASS or 0 }} pass</span> &middot; <span class="f">{{ st.FAIL or 0 }} fail</span>
-          &middot; <span class="s">{{ st.SKIPPED or 0 }} skipped</span></td></tr>
-  {% endfor %}</table>
-</section>
-{% endfor %}
+  {% set ns = namespace(tests=0, runs=0) %}
+  {% for p in plans %}{% set ns.tests = ns.tests + p['items']|length %}{% set ns.runs = ns.runs + (p.runs or 0) %}{% endfor %}
+  <div class="kpis">
+    <div class="kpi"><b>{{ plans|length }}</b><span>Learned test plans</span></div>
+    <div class="kpi"><b>{{ ns.tests }}</b><span>AI tests remembered</span></div>
+    <div class="kpi"><b>{{ pages }}</b><span>Page layouts remembered</span></div>
+    <div class="kpi"><b>{{ ns.runs }}</b><span>Times plans were reused</span></div>
+  </div>
+  {% if not plans %}<section class="empty"><b>Nothing learned yet</b>Run a test with an AI option switched on, and what it learns shows up here.</section>{% endif %}
+  {% for p in plans %}{% set conf = ((p.confidence or 0) * 100)|round|int %}
+  <section>
+    <div class="sh"><h3>{{ p.page_type or 'page' }} pages</h3><span class="host">{{ p.host }}</span><span class="tag">{{ p['items']|length }} test(s)</span>
+      <div class="conf">Confidence <span class="meter"><i style="width:{{ conf }}%"></i></span>{{ conf }}%</div></div>
+    <div class="sub">Used in {{ p.runs or 0 }} run(s) &middot; learned from {{ p.source or '?' }} &middot; last updated {{ p.updated }}</div>
+    <table><tr><th>Test</th><th>Does</th><th>Checks</th><th>Results so far</th></tr>
+    {% for it in p['items'] %}{% set st = it.stats or {} %}
+    <tr><td><b>{{ it.name }}</b></td><td><code>{{ it.action }}</code> {% if it.target %}'{{ it.target }}'{% endif %}</td>
+        <td><code>{{ it.check.type }}</code>{% if it.check.value %} '{{ it.check.value }}'{% endif %}</td>
+        <td><span class="b p">{{ st.PASS or 0 }} pass</span><span class="b f">{{ st.FAIL or 0 }} fail</span><span class="b s">{{ st.SKIPPED or 0 }} skipped</span></td></tr>
+    {% endfor %}</table>
+  </section>
+  {% endfor %}
 </main></body></html>

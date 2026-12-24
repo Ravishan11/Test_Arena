@@ -117,3 +117,30 @@ def test_ai_cases_drop_risky_ones():
     got = parse_cases('```json\n[{"id": "A", "title": "ok", "steps": ["Click Login"], "expected": []},'
                       '{"id": "B", "title": "bad", "steps": ["Click Delete account"], "expected": []}]\n```')
     assert [c["id"] for c in got] == ["A"]
+
+
+# ----- BDD written by the export reads back as the same test (pasted into tab 2) ------------------------
+@pytest.mark.parametrize("line,want", [
+    ('I search for "test"', [("search", "", "test")]),
+    ("I search with the box left empty", [("search", "", "")]),
+    ("I search for a 500-character text", [("search", "", "a" * 500)]),
+    ('the user searches for “<>"\'%;()&+”', [("search", "", "<>\"'%;()&+")]),
+    ('I enter "abc@x.com" as the username', [("fill", "username", "abc@x.com")]),
+    ('I enter “<script>alert(1)</script>\'"--” as the username',
+     [("fill", "username", "<script>alert(1)</script>'\"--")]),
+    ("I enter nothing as the password", [("fill", "password", "")]),
+    ("I enter only spaces as the username", [("fill", "username", "   ")]),
+    ("I enter the valid username as the username", [("fill", "username", USERNAME)]),
+    ("Enter username as admin", [("fill", "username", "admin")]),          # field first still works
+])
+def test_exported_steps_read_back(line, want):
+    assert steps(line) == want
+
+
+def test_bot_only_checks_go_to_a_person_not_a_fake_element_check():
+    for line in ["no JavaScript errors appear while the page loads", "every link on the page opens a real page",
+                 "the typed characters show as dots", "the page keeps working and no pop-up appears"]:
+        assert parse_expectation(line) is None, line
+    assert parse_step("I choose an option in each dropdown") is None
+    assert [(a["do"], a["value"]) for a in parse_expectation('the page address starts with "https://"')] == \
+        [("verify_url", "https://")]
